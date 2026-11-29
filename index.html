@@ -1,26 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Hunter Duty's Capstone</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <h1>Welcome to My Website!</h1>
-        <p>This is the beginning for the development of my Github Pages website.</p>
-        <section id="code-review" style="margin: 2rem 0; padding: 1.5rem; border: 1px solid #30363d; border-radius: 8px;">
-          <h2>Initial Code Review &amp; Enhancement Plan</h2>
-          <p>
-            Before refactoring <strong>Nomad Music</strong> from a procedural CLI script into a multi-threaded desktop application,
-            I performed an architectural code review evaluating <strong>Software Design &amp; Engineering</strong>,
-            <strong>Algorithms &amp; Data Structures</strong>, and <strong>Databases</strong>.
-          </p>
-          <p>
-            <a href="https://drive.google.com/file/d/18L_W7bGNhm49Ea520o4x0C8Vnkt1RW8p/view?usp=sharing" target="_blank" rel="noopener noreferrer"
-               style="display: inline-block; padding: 0.6rem 1.2rem; background-color: #1db954; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;">
-               &#9654; Watch Initial Code Review Video
-            </a>
-          </p>
-        </section>
-    </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomad Music — The Freedom To Listen</title>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent-green: #1db954;
+      --accent-green-hover: #1ed760;
+      --accent-blue: #2997ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* Enhanced Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17, 17, 19, 0.78);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Containers & Typography */
+    section { max-width: 1080px; margin: 0 auto; padding: 5rem 1.5rem; }
+    .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1.2rem; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 1rem; }
+    .subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 680px; margin: 0 auto 2rem; }
+
+    /* Hero Section */
+    .hero { text-align: center; padding-top: 6rem; padding-bottom: 4rem; }
+    .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .btn-primary {
+      background: var(--accent-green); color: #000; font-weight: 600; padding: 0.8rem 1.6rem;
+      border-radius: 980px; text-decoration: none; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--accent-blue); border: 1px solid var(--accent-blue);
+      font-weight: 500; padding: 0.8rem 1.6rem; border-radius: 980px; text-decoration: none; transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(41, 151, 255, 0.12); }
+
+    .hero-mockup {
+      background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 1.25rem; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      max-width: 820px; margin: 0 auto;
+    }
+    .hero-mockup img { width: 100%; border-radius: 12px; display: block; }
+
+    /* Before vs After Strip */
+    .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .comp-box {
+      background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 1.75rem;
+    }
+    .comp-box h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .comp-box p { color: var(--text-secondary); font-size: 0.92rem; }
+
+    /* Bento Grid for CS-499 Pillars */
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .bento-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 22px; padding: 2rem; transition: transform 0.2s, border-color 0.2s;
+    }
+    .bento-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.25); }
+    .bento-card h3 { font-size: 1.35rem; margin-bottom: 0.75rem; letter-spacing: -0.015em; }
+    .bento-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.1rem; }
+    .bento-card ul { list-style: none; color: var(--text-secondary); font-size: 0.9rem; }
+    .bento-card li { margin-bottom: 0.5rem; padding-left: 1.1rem; position: relative; }
+    .bento-card li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.12rem 0.38rem; border-radius: 5px; font-size: 0.85em; color: var(--text-primary); }
+
+    /* Media & Narratives Section */
+    .split-panel {
+      background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+      border-radius: 22px; padding: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;
+    }
+    .doc-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .doc-pill {
+      display: block; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      padding: 1.25rem; border-radius: 16px; text-decoration: none; color: var(--text-primary);
+      transition: border-color 0.2s;
+    }
+    .doc-pill:hover { border-color: var(--accent-blue); }
+    .doc-pill span { display: block; color: var(--accent-blue); font-size: 0.85rem; margin-top: 0.35rem; }
+
+    footer {
+      border-top: 1px solid var(--border-subtle); text-align: center;
+      padding: 3rem 1.5rem; color: var(--text-secondary); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Nomad Music</a>
+      <div class="nav-links">
+        <a href="#evolution">Evolution</a>
+        <a href="#enhancements">Engineering Pillars</a>
+        <a href="#code-review">Code Review</a>
+        <a href="#portfolio-docs">CS-499 Narratives</a>
+        <a href="https://github.com/EndunProgrammer/CS-499" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="overview">
+    <div class="eyebrow">CS-499 Computer Science Capstone</div>
+    <h1>The Freedom To Listen</h1>
+    <p class="subtitle">
+      A multi-threaded desktop application that migrates your Apple Music library to Spotify
+      with fuzzy Levenshtein matching, chronological stack inversion, and embedded fault-tolerant SQLite persistence.
+    </p>
+    <div class="cta-group">
+      <a href="https://github.com/EndunProgrammer/CS-499/releases" class="btn-primary" target="_blank" rel="noopener noreferrer">Download NomadMusic.exe</a>
+      <a href="https://github.com/EndunProgrammer/CS-499" class="btn-secondary" target="_blank" rel="noopener noreferrer">Explore Source Code</a>
+    </div>
+    <div class="hero-mockup">
+      <img src="assets/gui_preview.png" alt="Nomad Music Dark-Mode Desktop Interface" onerror="this.parentElement.style.display='none'" />
+    </div>
+  </section>
+
+  <section id="evolution">
+    <div class="eyebrow">Project Transformation</div>
+    <h2>From Prototype CLI Script to Desktop Product</h2>
+    <div class="comparison-grid">
+      <div class="comp-box">
+        <h3>Original CLI Prototype (August 2026)</h3>
+        <p>
+          A singular procedural Python script requiring terminal execution, hardcoded API credentials,
+          blind result Spotify queries, and stateless RAM execution that restarted from scratch on network errors.
+        </p>
+      </div>
+      <div class="comp-box">
+        <h3>Nomad Music Desktop Application (December 2026)</h3>
+        <p>
+          A standalone Windows executable built on MVC architecture with asynchronous background threading,
+          space-optimized Levenshtein candidate ranking, and a normalized 3NF SQLite database with exportable audit reporting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enhancements">
+    <div class="eyebrow">Architectural Evolution</div>
+    <h2>Three Disciplines. One Unified Product.</h2>
+    <p class="subtitle" style="margin-left: 0;">
+      Engineered across software design, algorithms, and relational databases to satisfy all CS-499 Capstone outcomes.
+    </p>
+
+    <div class="bento-grid">
+      <div class="bento-card">
+        <div class="eyebrow">Category 1</div>
+        <h3>Software Design &amp; Engineering</h3>
+        <p>Divided procedural logic into a modular Model-View-Controller desktop application built for security and extensibility.</p>
+        <ul>
+          <li>CustomTkinter dark-mode GUI with asynchronous background threading</li>
+          <li>Strategy Design Pattern for polymorphic file parsing</li>
+          <li>SHA-256 credential-scoped OAuth cache isolation &amp; PKCE support</li>
+          <li>Standalone Windows executable packaged via PyInstaller</li>
+        </ul>
+      </div>
+
+      <div class="bento-card">
+        <div class="eyebrow">Category 2</div>
+        <h3>Algorithms &amp; Data Structures</h3>
+        <p>Eliminated timeline inversions and false-positive song matches using deliberate data structures and dynamic programming.</p>
+        <ul>
+          <li>Custom LIFO Stack (<code>TrackStack</code>) with O(1) push/pop inversion</li>
+          <li>O(1) hash-set deduplication via normalized composite keys</li>
+          <li>Space-optimized O(min(M, N)) Levenshtein Distance fuzzy matcher</li>
+          <li>Weighted multi-candidate ranking verified by PyTest</li>
+        </ul>
+      </div>
+
+      <div class="bento-card">
+        <div class="eyebrow">Category 3</div>
+        <h3>Databases &amp; Persistence</h3>
+        <p>Replaced stateless RAM execution with a 3NF SQLite engine supporting crash recovery and system reporting.</p>
+        <ul>
+          <li>3NF schema (<code>users</code>, <code>tracks</code>, <code>sync_logs</code>) with foreign keys &amp; indexes</li>
+          <li>Incremental syncing skips already-migrated tracks automatically</li>
+          <li>Parameterized SQL queries preventing SQL injection</li>
+          <li>One-click CSV Audit Report export for non-technical review</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="code-review">
+    <div class="split-panel">
+      <div>
+        <div class="eyebrow">Architectural Walkthrough</div>
+        <h2>Initial Code Review</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          Watch the complete code review analyzing the original CLI prototype, identifying security and complexity bottlenecks, and mapping out the three-pillar capstone redesign.
+        </p>
+        <a href="https://drive.google.com/file/d/18L_W7bGNhm49Ea520o4x0C8Vnkt1RW8p/view?usp=sharing" class="btn-primary" target="_blank" rel="noopener noreferrer">&#9654; Watch Code Review Video</a>
+      </div>
+      <div>
+        <div class="eyebrow">System &amp; Schema Blueprints</div>
+        <h3>Visual Documentation</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+          Explore the MVC concurrency flowchart and the 3NF Entity-Relationship Diagram (ERD) governing data flow and state persistence.
+        </p>
+        <a href="https://github.com/EndunProgrammer/CS-499/tree/main/docs" class="btn-secondary" target="_blank" rel="noopener noreferrer">View Architecture &amp; ERD</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio-docs">
+    <div class="eyebrow">CS-499 ePortfolio Deliverables</div>
+    <h2>Self-Assessment &amp; Milestone Narratives</h2>
+    <div class="doc-links">
+      <a href="docs/self_assessment.md" class="doc-pill">
+        <strong>Professional Self-Assessment</strong>
+        <span>Read Reflection &rarr;</span>
+      </a>
+      <a href="docs/milestone1_se.md" class="doc-pill">
+        <strong>Software Engineering Narrative</strong>
+        <span>Read Milestone 1 &rarr;</span>
+      </a>
+      <a href="docs/milestone2_dsa.md" class="doc-pill">
+        <strong>Algorithms &amp; Data Structures</strong>
+        <span>Read Milestone 2 &rarr;</span>
+      </a>
+      <a href="docs/milestone3_db.md" class="doc-pill">
+        <strong>Databases Narrative</strong>
+        <span>Read Milestone 3 &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Hunter Duty — Nomad Music. Released under the <a href="https://github.com/EndunProgrammer/CS-499/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); text-decoration: none;">MIT License</a>.</p>
+  </footer>
+
+</body>
 </html>
