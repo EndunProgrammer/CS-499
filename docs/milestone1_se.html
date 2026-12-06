@@ -1,23 +1,106 @@
-# Milestone One: Software Design and Engineering Narrative
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 1: Software Design &amp; Engineering — Nomad Music</title>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent-green: #1db954;
+      --accent-blue: #2997ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary); color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17, 17, 19, 0.82); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 860px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .back-link { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 2rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.3rem; margin-bottom: 0.85rem; color: var(--text-primary); }
+    p { color: var(--text-secondary); margin-bottom: 1rem; }
+    ul { list-style: none; color: var(--text-secondary); }
+    li { margin-bottom: 0.75rem; padding-left: 1.25rem; position: relative; }
+    li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    strong { color: var(--text-primary); }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
+    </div>
+  </nav>
 
-[&larr; Back to Nomad Music Showcase](../index.html)
+  <main>
+    <div class="eyebrow">Milestone One</div>
+    <h1>Software Design and Engineering Narrative</h1>
 
-## 1. Artifact Description
-The artifact I worked on for this milestone is **Nomad Music**, a music migration desktop application that I originally created back in August 2026 as a personal project. It allowed me to download a CSV from my Apple Music library and automatically transfer those songs into Spotify without paying for a third-party service or spending hours adding tracks manually.
+    <div class="card">
+      <h2>1. Artifact Description</h2>
+      <p>
+        The artifact I worked on for this milestone is <strong>Nomad Music</strong>, a music migration desktop application
+        that I originally created back in August 2026 as a personal project. It allowed me to download a CSV from my Apple Music
+        library and automatically transfer those songs into Spotify without paying for a third-party service or spending hours adding tracks manually.
+      </p>
+    </div>
 
-## 2. Justification & Architectural Improvements
-I included this artifact in my ePortfolio because it solves a real-world platform interoperability problem while showcasing my ability to apply security-first design, clean software engineering standards, and user-centered interface development:
+    <div class="card">
+      <h2>2. Justification &amp; Architectural Improvements</h2>
+      <p>
+        I included this artifact in my ePortfolio because it solves a real-world platform interoperability problem while showcasing
+        my ability to apply security-first design, clean software engineering standards, and user-centered interface development:
+      </p>
+      <ul>
+        <li><strong>Model-View-Controller (MVC) &amp; Executable Packaging:</strong> Upgraded the application from a single-file procedural CLI script into a modular MVC desktop application compiled into a standalone Windows <code>.exe</code> file via PyInstaller.</li>
+        <li><strong>Strategy Design Pattern (<code>TrackParserStrategy</code>):</strong> Separated file ingestion from Spotify API logic, establishing an abstract parser interface (<code>ScrapedCSVParser</code>) capable of supporting additional file formats (such as XML or JSON) in future updates without altering the core migration engine.</li>
+        <li><strong>Asynchronous Multi-Threading:</strong> Isolated the GUI (<code>CustomTkinter</code>) from network-bound Spotify API calls and file processing using a background daemon thread (<code>MigrationWorker</code>) communicating via a thread-safe <code>queue.Queue</code>, preventing UI freezing during large library migrations.</li>
+        <li><strong>Security &amp; Credential Isolation:</strong> Eliminated hardcoded credentials, implemented SHA-256 credential-scoped OAuth token caching to prevent session bleed, added pre-flight credential verification with timeout protection, and migrated to <strong>OAuth 2.0 PKCE</strong> so no <code>Client Secret</code> is ever required in the desktop client.</li>
+      </ul>
+      <p>These improvements transformed a command-line utility into an accessible, secure desktop product for everyday users who do not work in PowerShell.</p>
+    </div>
 
-* **Model-View-Controller (MVC) & Executable Packaging:** Upgraded the application from a single-file procedural CLI script into a modular MVC desktop application compiled into a standalone Windows `.exe` file via PyInstaller.
-* **Strategy Design Pattern (`TrackParserStrategy`):** Separated file ingestion from Spotify API logic, establishing an abstract parser interface (`ScrapedCSVParser`) capable of supporting additional file formats (such as XML or JSON) in future updates without altering the core migration engine.
-* **Asynchronous Multi-Threading:** Isolated the GUI (`CustomTkinter`) from network-bound Spotify API calls and file processing using a background daemon thread (`MigrationWorker`) communicating via a thread-safe `queue.Queue`, preventing UI freezing during large library migrations.
-* **Security & Credential Isolation:** Eliminated hardcoded credentials, implemented SHA-256 credential-scoped OAuth token caching to prevent session bleed, added pre-flight credential verification with timeout protection, and migrated to **OAuth 2.0 PKCE** so no `Client Secret` is ever required in the desktop client.
+    <div class="card">
+      <h2>3. Course Outcomes Alignment</h2>
+      <p>
+        I met and exceeded my planned objectives for <strong>Outcome 4</strong> (Software Engineering and Design techniques) and
+        <strong>Outcome 6</strong> (Security Mindset). Because this single artifact spans all three capstone categories, I continued
+        building on this modular foundation in subsequent milestones to satisfy <strong>Outcomes 1, 2, and 3</strong>.
+      </p>
+    </div>
 
-These improvements transformed a command-line utility into an accessible, secure desktop product for everyday users who do not work in PowerShell.
-
-## 3. Course Outcomes Alignment
-I met and exceeded my planned objectives for **Outcome 4** (Software Engineering and Design techniques) and **Outcome 6** (Security Mindset). Because this single artifact spans all three capstone categories, I continued building on this modular foundation in subsequent milestones to satisfy **Outcomes 1, 2, and 3**.
-
-## 4. Reflection & Lessons Learned
-* **Holistic Planning:** Designing a structured MVC architecture before writing implementation code saved significant refactoring time and made debugging individual modules far cleaner. Comparing Python's automatic memory management and dynamic typing against my prior experience in C and C++ highlighted how high-level abstractions accelerate UI and API development when paired with disciplined class design.
-* **Technical Challenges:** The biggest challenge was handling negative credential testing cleanly without hanging the GUI or leaking cached OAuth sessions. Investigating Spotipy's authentication lifecycle led me to implement SHA-256 cache file isolation, a custom timeout-protected local HTTP callback listener, and OAuth 2.0 PKCE authentication, alongside building a responsive dark-mode interface in `CustomTkinter`.
+    <div class="card">
+      <h2>4. Reflection &amp; Lessons Learned</h2>
+      <ul>
+        <li><strong>Holistic Planning:</strong> Designing a structured MVC architecture before writing implementation code saved significant refactoring time and made debugging individual modules far cleaner. Comparing Python's automatic memory management and dynamic typing against my prior experience in C and C++ highlighted how high-level abstractions accelerate UI and API development when paired with disciplined class design.</li>
+        <li><strong>Technical Challenges:</strong> The biggest challenge was handling negative credential testing cleanly without hanging the GUI or leaking cached OAuth sessions. Investigating Spotipy's authentication lifecycle led me to implement SHA-256 cache file isolation, a custom timeout-protected local HTTP callback listener, and OAuth 2.0 PKCE authentication, alongside building a responsive dark-mode interface in <code>CustomTkinter</code>.</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
