@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 2: Algorithms &amp; Data Structures — Nomad Music</title>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent-green: #1db954;
+      --accent-blue: #2997ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary); color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17, 17, 19, 0.82); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 860px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .back-link { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 2rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.3rem; margin-bottom: 0.85rem; color: var(--text-primary); }
+    p { color: var(--text-secondary); margin-bottom: 1rem; }
+    ul { list-style: none; color: var(--text-secondary); }
+    li { margin-bottom: 0.75rem; padding-left: 1.25rem; position: relative; }
+    li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    strong { color: var(--text-primary); }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="eyebrow">Milestone Two</div>
+    <h1>Algorithms and Data Structures Narrative</h1>
+
+    <div class="card">
+      <h2>1. Artifact Description</h2>
+      <p>
+        The artifact I worked on for this milestone is <strong>Nomad Music</strong>, the music migration desktop application
+        I originally created back in August 2026 as a personal project. Expanding upon the MVC desktop architecture built in
+        Milestone One, this enhancement focused on optimizing track ordering, deduplication, and cross-platform metadata matching.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Justification &amp; Algorithmic Improvements</h2>
+      <p>
+        Migrating music libraries between streaming platforms presents real-world data ordering and approximate string-matching
+        challenges that require deliberate data structures and algorithms to solve reliably. To protect intellectual property while
+        keeping the repository transparent, the project is published under an explicit <strong>MIT License</strong> with
+        <code>.gitignore</code> excluding local databases and caches.
+      </p>
+      <ul>
+        <li><strong>Custom LIFO Stack &amp; FIFO Queue (<code>TrackStack</code> &amp; <code>TrackQueue</code>):</strong> Replaced generic list reversal with explicit Last-In, First-Out (<code>TrackStack</code>) and First-In, First-Out (<code>TrackQueue</code>) data structures offering O(1) amortized insertion and removal. Users can invert newest-to-oldest Apple Music <em>Favorite Songs</em> exports (<code>LIFO</code>) or preserve top-to-bottom playlist order (<code>FIFO</code>).</li>
+        <li><strong>Hash-Based Deduplication:</strong> Implemented an O(1) average-time <code>set</code> lookup using normalized composite keys (<code>title::artist</code>) during ingestion to filter out duplicate tracks before making network requests.</li>
+        <li><strong>Space-Optimized Levenshtein Minimum Edit Distance (<code>MetadataMatcher</code>):</strong> Replaced blind single-result queries (<code>limit=1</code>) with a dynamic programming edit-distance algorithm that evaluates multiple Spotify search candidates (<code>limit=5</code>) and selects the highest-scoring match above an 85% weighted confidence threshold (60% title, 40% artist). Using a two-row rolling array reduced auxiliary space complexity from O(M &times; N) down to O(min(M, N)), paired with Unicode diacritic stripping and regex normalization to handle "(Remastered)" and featured artist tags.</li>
+        <li><strong>Automated Unit Testing (<code>test_algorithms.py</code>):</strong> Built an automated PyTest suite verifying LIFO/FIFO ordering, empty-container bounds exceptions, composite key normalization, and fuzzy matching edge cases.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Course Outcomes Alignment</h2>
+      <ul>
+        <li><strong>Outcome 3 (Algorithmic Principles &amp; Trade-Offs):</strong> Satisfied by evaluating time/space complexity trade-offs—such as optimizing Levenshtein memory usage via a rolling array and balancing strict match thresholds against false rejections.</li>
+        <li><strong>Outcome 4 (Computing Techniques &amp; Tools):</strong> Satisfied by implementing dynamic programming and automated PyTest verification to deliver measurable reliability improvements.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Reflection &amp; Lessons Learned</h2>
+      <ul>
+        <li><strong>Practical Complexity Analysis:</strong> Applying concepts from my Data Structures and Algorithms coursework showed how string normalization and space optimization directly improve application accuracy without inflating memory overhead.</li>
+        <li><strong>Technical Challenges:</strong> During unit testing, I caught a subtle Python syntax bug where <code>self.is_empty</code> was referenced without parentheses inside <code>peek()</code>, evaluating the bound method object as truthy and causing my first stack test to fail. Catching that bug immediately in PyTest reinforced the value of testing data structures in isolation before integrating them into the GUI.</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 3: Databases — Nomad Music</title>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent-green: #1db954;
+      --accent-blue: #2997ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary); color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17, 17, 19, 0.82); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 860px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .back-link { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 2rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+    }
+    h2 { font-size: 1.3rem; margin-bottom: 0.85rem; color: var(--text-primary); }
+    p { color: var(--text-secondary); margin-bottom: 1rem; }
+    ul { list-style: none; color: var(--text-secondary); }
+    li { margin-bottom: 0.75rem; padding-left: 1.25rem; position: relative; }
+    li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    strong { color: var(--text-primary); }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="eyebrow">Milestone Three</div>
+    <h1>Databases Narrative</h1>
+
+    <div class="card">
+      <h2>1. Artifact Description</h2>
+      <p>
+        The artifact I worked on for this milestone is <strong>Nomad Music</strong>, the music migration desktop application
+        originally created in August 2026. Having established the MVC architecture, OAuth 2.0 PKCE security, and algorithmic
+        matching engine in earlier milestones, this enhancement replaced stateless RAM-only execution with a persistent relational database layer.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Justification &amp; Database Improvements</h2>
+      <p>
+        Migrating large music catalogs over external APIs requires reliable state persistence, crash recovery, and clear audit
+        reporting. Designing a normalized relational database tier with atomic transactions and automated unit tests demonstrates
+        readiness for backend and full-stack software engineering roles where data integrity and security are essential.
+      </p>
+      <ul>
+        <li><strong>Normalized 3NF Relational Schema (<code>MigrationDatabase</code>):</strong> Implemented an embedded SQLite database normalized to Third Normal Form across three tables: <code>users</code>, <code>tracks</code>, and <code>sync_logs</code>. Enforced referential integrity using <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>CHECK</code>, and <code>FOREIGN KEY</code> constraints (<code>ON DELETE CASCADE</code>), paired with B-tree indexes (<code>idx_tracks_normalized_key</code> and <code>idx_sync_logs_user_status</code>) for fast lookups.</li>
+        <li><strong>Atomic Transactions &amp; Concurrency Safety:</strong> Built a context manager (<code>_get_connection</code>) enforcing <code>PRAGMA foreign_keys = ON</code>, enabling Write-Ahead Logging (<code>WAL</code>) mode, and guaranteeing atomic <code>commit()</code> and <code>rollback()</code> behavior.</li>
+        <li><strong>Incremental Syncing &amp; Fault Recovery:</strong> Added <code>is_track_synced()</code> queries inside <code>MigrationWorker</code> so the application checks SQLite before calling Spotify's API. If a migration is interrupted by a network drop or rate limit, restarting automatically skips tracks marked <code>'SUCCESS'</code> while retrying <code>'NOT_FOUND'</code>, <code>'LOW_CONFIDENCE'</code>, or <code>'ERROR'</code> records.</li>
+        <li><strong>SQL Injection Defense:</strong> Wrote all database queries using strictly parameterized placeholders (<code>?</code>), neutralizing SQL injection payloads.</li>
+        <li><strong>Stakeholder Audit Report Export:</strong> Added an <strong>Export Sync Report</strong> button in the GUI that executes a three-table relational <code>JOIN</code> and exports a human-readable CSV (<code>nomad_music_sync_report.csv</code>) so non-technical users can review unmatched tracks and match confidence scores.</li>
+        <li><strong>Automated Database Testing (<code>test_database.py</code>):</strong> Added 7 PyTest unit tests using isolated temporary databases (<code>tmp_path</code>) to verify 3NF deduplication, <code>CHECK</code> constraints, incremental skip logic, SQL injection resilience, and CSV report generation—bringing the full test suite to <strong>16 passing tests</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Course Outcomes Alignment</h2>
+      <ul>
+        <li><strong>Outcome 4 &amp; Outcome 6:</strong> Satisfied through normalized 3NF schema design, parameterized SQL injection protection, atomic transaction handling, and OS-level database path isolation.</li>
+        <li><strong>Outcome 1 &amp; Outcome 2:</strong> Satisfied by delivering the one-click CSV Audit Report export for non-technical decision-making alongside clear Entity-Relationship Diagrams and technical documentation.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Reflection &amp; Lessons Learned</h2>
+      <ul>
+        <li><strong>Relational SQLite vs. Industrial Historians:</strong> Building <code>MigrationDatabase</code> contrasted sharply with my prior experience writing C programs against Aspen InfoPlus.21 (<code>IP.21</code>) databases via <code>SQLPlus</code>. Whereas IP.21 exposes direct C record-and-field APIs on top of a real-time historian, SQLite operates natively through compiled parameterized SQL statements—keeping the standalone <code>.exe</code> lightweight while enforcing strict relational constraints.</li>
+        <li><strong>Technical Challenges:</strong> During integration and testing, I resolved list-indexing issues where helper methods returned lists of dictionaries rather than single dictionaries, and configured VS Code's integrated Testing sidebar to execute all unit tests cleanly across both my desktop and laptop environments.</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
