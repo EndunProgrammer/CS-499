@@ -1,3 +1,8 @@
+---
+layout: default
+title: Milestone One Narrative
+---
+
 # Nomad Music — System Architecture & Database Blueprints
 
 ## 1. Model-View-Controller (MVC) & Asynchronous Concurrency Flowchart
