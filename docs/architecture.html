@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Architecture &amp; Database ERD — Nomad Music</title>
+  <script type="module">
+    import mermaid from 'https://jsdelivr.net';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#18181b',
+        primaryTextColor: '#f5f5f7',
+        primaryBorderColor: '#1db954',
+        lineColor: '#2997ff',
+        secondaryColor: '#111113',
+        tertiaryColor: '#27272a'
+      }
+    });
+  </script>
+  <style>
+    :root {
+      --bg-primary: #000000;
+      --bg-secondary: #111113;
+      --bg-card: #18181b;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --accent-green: #1db954;
+      --accent-blue: #2997ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary); color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(17, 17, 19, 0.82); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 1020px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+    .back-link { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    main { max-width: 1020px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 1rem; }
+    .intro { color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 780px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 2rem; margin-bottom: 2rem;
+    }
+    h2 { font-size: 1.35rem; margin-bottom: 0.75rem; color: var(--text-primary); }
+    p { color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .diagram-wrap {
+      background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 1.5rem; overflow-x: auto; text-align: center;
+    }
+    code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="eyebrow">Visual Documentation</div>
+    <h1>System Architecture &amp; Database Blueprints</h1>
+    <p class="intro">
+      Interactive architectural diagrams illustrating how <strong>Nomad Music</strong> isolates UI rendering from asynchronous
+      network processing and enforces Third Normal Form (3NF) data integrity in SQLite.
+    </p>
+
+    <div class="card">
+      <h2>1. Model-View-Controller (MVC) &amp; Concurrency Flowchart</h2>
+      <p>
+        Decouples the <code>CustomTkinter</code> presentation layer from network-bound Spotify API requests using a background
+        daemon thread (<code>MigrationWorker</code>) and a thread-safe <code>queue.Queue</code> polling loop.
+      </p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TD
+    subgraph View ["PRESENTATION LAYER (CustomTkinter GUI)"]
+        UI_Start["User Configures Client ID, Order Mode &amp; Destination"]
+        UI_Help["Help Modal / Bookmarklet Exporter"]
+        UI_Poll["Main Thread Queue Poller (100ms tick)"]
+        UI_Export["Export Sync Audit Report (CSV)"]
+    end
+
+    subgraph Controller ["CONTROLLER LAYER (Background Worker &amp; API)"]
+        Worker["MigrationWorker (Daemon Thread)"]
+        PKCE["SpotifyService (OAuth 2.0 PKCE + 30s Timeout Listener)"]
+        SpotifyAPI[("Spotify Web API")]
+    end
+
+    subgraph Model ["MODEL LAYER (Data Structures, Algorithms &amp; SQLite)"]
+        Parser["ParserContext / ScrapedCSVParser (Strategy Pattern)"]
+        Container{"Order Mode?"}
+        Stack["TrackStack (LIFO - O(1) Push/Pop)"]
+        Queue["TrackQueue (FIFO - O(1) Enqueue/Dequeue)"]
+        Matcher["MetadataMatcher (Levenshtein Distance O(min(M,N)) Space)"]
+        DB[("SQLite 3NF Database (WAL Mode)")]
+    end
+
+    UI_Start -->|"Parse CSV"| Parser
+    Parser -->|"TrackRecord List"| Worker
+    Worker -->|"1. Verify OAuth"| PKCE
+    PKCE &lt;-->|"PKCE Code Exchange"| SpotifyAPI
+    Worker -->|"2. Check Sync State"| DB
+    DB -->|"Skip 'SUCCESS' Tracks"| Container
+    Container -->|"Oldest First"| Stack
+    Container -->|"Preserve Order"| Queue
+    Stack -->|"Drain Tracks"| Worker
+    Queue -->|"Drain Tracks"| Worker
+    Worker -->|"3. Search Top 5 Candidates"| SpotifyAPI
+    SpotifyAPI -->|"Candidate Metadata"| Matcher
+    Matcher -->|"Confidence &gt;= 0.85"| Worker
+    Worker -->|"4. Like Track / Add to Playlist"| SpotifyAPI
+    Worker -->|"5. Atomic Upsert Log"| DB
+    Worker -.->|"Thread-Safe Messages"| UI_Poll
+    UI_Export -->|"3-Table Relational JOIN"| DB
+        </pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Relational Database Entity-Relationship Diagram (3NF ERD)</h2>
+      <p>
+        Normalized to <strong>Third Normal Form (3NF)</strong> across <code>users</code>, <code>tracks</code>, and
+        <code>sync_logs</code> with foreign key cascading deletes, <code>CHECK</code> constraints, and B-tree indexes.
+      </p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+erDiagram
+    USERS ||--o{ SYNC_LOGS : "initiates"
+    TRACKS ||--o{ SYNC_LOGS : "tracked_in"
+
+    USERS {
+        TEXT user_id PK "Spotify Account ID"
+        TEXT display_name "Authenticated Spotify Display Name"
+        TIMESTAMP last_active "Last Migration Timestamp"
+    }
+
+    TRACKS {
+        INTEGER track_id PK "Auto-increment Primary Key"
+        TEXT title "Original Track Title"
+        TEXT artist "Original Artist Name"
+        TEXT normalized_key UK "Unique Lowercase 'title::artist' Index"
+    }
+
+    SYNC_LOGS {
+        INTEGER log_id PK "Auto-increment Primary Key"
+        TEXT user_id FK "References USERS(user_id) ON DELETE CASCADE"
+        INTEGER track_id FK "References TRACKS(track_id) ON DELETE CASCADE"
+        TEXT status "CHECK IN ('SUCCESS','LOW_CONFIDENCE','NOT_FOUND','ERROR')"
+        REAL confidence_score "Levenshtein Similarity Score (0.0 - 1.0)"
+        TEXT spotify_track_id "Matched Spotify Track URI/ID"
+        TEXT details "Human-readable Outcome Notes"
+        TIMESTAMP updated_at "Last Transaction Timestamp"
+    }
+        </pre>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
