@@ -8,11 +8,11 @@ Nomad Music is a multi-threaded Python desktop application that migrates a user'
 ## Key Features & Engineering Architecture
 
 * **Model-View-Controller (MVC) Desktop GUI:** Built with `CustomTkinter`, separating presentation (`src/views`), asynchronous thread orchestration (`src/controllers`), and data/algorithmic engines (`src/models`, `src/utils`).
-* **OAuth 2.0 PKCE Security:** Authenticates users via Proof Key for Code Exchange (`SpotifyPKCE`) with a timeout-protected local callback server (`http://127.0.0`) and SHA-256 credential-scoped token caching—requiring **no Client Secret** in the desktop executable.
+* **OAuth 2.0 PKCE Security:** Authenticates users via Proof Key for Code Exchange (`SpotifyPKCE`) with a timeout-protected local callback server (`http://127.0.0.1`) and SHA-256 credential-scoped token caching—requiring **no Client Secret** in the desktop executable.
 * **Selectable Data Structures (LIFO & FIFO):**
   * **LIFO Stack (`TrackStack`):** Reverses newest-to-oldest Apple Music *Favorite Songs* exports so oldest favorites are added first (O(1) amortized push/pop).
   * **FIFO Queue (`TrackQueue`):** Preserves top-to-bottom ordering when migrating Apple Music playlists (O(1) enqueue/dequeue).
-* **Space-Optimized Levenshtein Fuzzy Matching (`MetadataMatcher`):** Evaluates top Spotify search candidates (`limit=5`) using a two-row rolling dynamic programming matrix (\(O(\min(M, N))\) auxiliary space) and Unicode/regex normalization to filter out false-positive covers or remixes below an 85% confidence threshold.
+* **Space-Optimized Levenshtein Fuzzy Matching (`MetaDataMatcher`):** Evaluates top Spotify search candidates (`limit=5`) using a two-row rolling dynamic programming matrix (\(O(\min(M, N))\) auxiliary space) and Unicode/regex normalization to filter out false-positive covers or remixes below an 85% confidence threshold.
 * **Normalized 3NF SQLite Persistence (`MigrationDatabase`):** Tracks user sync history across `users`, `tracks`, and `sync_logs` with parameterized SQL queries, foreign key constraints, incremental skip recovery, and one-click CSV audit exports.
 
 ---
@@ -41,7 +41,7 @@ AppleMusicToSpotify/
 
 ### Prerequisites
 * Python 3.11+ (tested on Python 3.15)
-* A free Spotify Developer App Client ID with Redirect URI set to `http://127.0.0`
+* A free Spotify Developer App Client ID with Redirect URI set to `http://127.0.0.1:8888/callback`
 
 ### Installation & Running from Source
 ```bash
