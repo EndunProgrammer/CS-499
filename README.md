@@ -12,7 +12,7 @@ Nomad Music is a multi-threaded Python desktop application that migrates a user'
 * **Selectable Data Structures (LIFO & FIFO):**
   * **LIFO Stack (`TrackStack`):** Reverses newest-to-oldest Apple Music *Favorite Songs* exports so oldest favorites are added first (O(1) amortized push/pop).
   * **FIFO Queue (`TrackQueue`):** Preserves top-to-bottom ordering when migrating Apple Music playlists (O(1) enqueue/dequeue).
-* **Space-Optimized Levenshtein Fuzzy Matching (`MetaDataMatcher`):** Evaluates top Spotify search candidates (`limit=5`) using a two-row rolling dynamic programming matrix (\(O(\min(M, N))\) auxiliary space) and Unicode/regex normalization to filter out false-positive covers or remixes below an 85% confidence threshold.
+* **Space-Optimized Levenshtein Fuzzy Matching (`MetaDataMatcher`):** Evaluates top Spotify search candidates (`limit=5`) using a two-row rolling dynamic programming matrix O(min(M, N)) auxiliary space) and Unicode/regex normalization to filter out false-positive covers or remixes below an 85% confidence threshold.
 * **Normalized 3NF SQLite Persistence (`MigrationDatabase`):** Tracks user sync history across `users`, `tracks`, and `sync_logs` with parameterized SQL queries, foreign key constraints, incremental skip recovery, and one-click CSV audit exports.
 
 ---
