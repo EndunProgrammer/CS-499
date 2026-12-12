@@ -4,21 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>System Architecture &amp; Database ERD — Nomad Music</title>
-  <script type="module">
-    import mermaid from 'https://jsdelivr.net';
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: 'dark',
-      themeVariables: {
-        primaryColor: '#18181b',
-        primaryTextColor: '#f5f5f7',
-        primaryBorderColor: '#1db954',
-        lineColor: '#2997ff',
-        secondaryColor: '#111113',
-        tertiaryColor: '#27272a'
-      }
-    });
-  </script>
   <style>
     :root {
       --bg-primary: #000000;
@@ -32,23 +17,27 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-primary); color: var(--text-primary);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.7; -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(17, 17, 19, 0.82); backdrop-filter: blur(20px);
+      background: rgba(17, 17, 19, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
     }
     .nav-inner {
-      max-width: 1020px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      max-width: 1040px; margin: 0 auto; padding: 0.9rem 1.5rem;
       display: flex; justify-content: space-between; align-items: center;
     }
     .brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
     .back-link { color: var(--accent-blue); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
     .back-link:hover { text-decoration: underline; }
-    main { max-width: 1020px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
     .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
     h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 1rem; }
     .intro { color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 780px; }
@@ -62,13 +51,14 @@
       background: var(--bg-secondary); border: 1px solid var(--border-subtle);
       border-radius: 14px; padding: 1.5rem; overflow-x: auto; text-align: center;
     }
+    svg { max-width: 100%; height: auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
   </style>
 </head>
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="brand">Hunter Duty — ePortfolio</a>
       <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
     </div>
   </nav>
@@ -77,10 +67,11 @@
     <div class="eyebrow">Visual Documentation</div>
     <h1>System Architecture &amp; Database Blueprints</h1>
     <p class="intro">
-      Interactive architectural diagrams illustrating how <strong>Nomad Music</strong> isolates UI rendering from asynchronous
+      Architectural blueprints illustrating how <strong>Nomad Music</strong> isolates UI rendering from asynchronous
       network processing and enforces Third Normal Form (3NF) data integrity in SQLite.
     </p>
 
+    <!-- 1. MVC & CONCURRENCY FLOWCHART (NATIVE SVG) -->
     <div class="card">
       <h2>1. Model-View-Controller (MVC) &amp; Concurrency Flowchart</h2>
       <p>
@@ -88,51 +79,93 @@
         daemon thread (<code>MigrationWorker</code>) and a thread-safe <code>queue.Queue</code> polling loop.
       </p>
       <div class="diagram-wrap">
-        <pre class="mermaid">
-flowchart TD
-    subgraph View ["PRESENTATION LAYER (CustomTkinter GUI)"]
-        UI_Start["User Configures Client ID, Order Mode &amp; Destination"]
-        UI_Help["Help Modal / Bookmarklet Exporter"]
-        UI_Poll["Main Thread Queue Poller (100ms tick)"]
-        UI_Export["Export Sync Audit Report (CSV)"]
-    end
+        <svg viewBox="0 0 940 520" xmlns="http://w3.org">
+          <defs>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2997ff"/>
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1db954"/>
+            </marker>
+          </defs>
 
-    subgraph Controller ["CONTROLLER LAYER (Background Worker &amp; API)"]
-        Worker["MigrationWorker (Daemon Thread)"]
-        PKCE["SpotifyService (OAuth 2.0 PKCE + 30s Timeout Listener)"]
-        SpotifyAPI[("Spotify Web API")]
-    end
+          <!-- Column 1: VIEW -->
+          <rect x="20" y="20" width="270" height="475" rx="16" fill="#18181b" stroke="#2997ff" stroke-width="1.5"/>
+          <text x="155" y="50" fill="#2997ff" font-size="13" font-weight="700" text-anchor="middle">VIEW LAYER (CustomTkinter GUI)</text>
 
-    subgraph Model ["MODEL LAYER (Data Structures, Algorithms &amp; SQLite)"]
-        Parser["ParserContext / ScrapedCSVParser (Strategy Pattern)"]
-        Container{"Order Mode?"}
-        Stack["TrackStack (LIFO - O(1) Push/Pop)"]
-        Queue["TrackQueue (FIFO - O(1) Enqueue/Dequeue)"]
-        Matcher["MetadataMatcher (Levenshtein Distance O(min(M,N)) Space)"]
-        DB[("SQLite 3NF Database (WAL Mode)")]
-    end
+          <rect x="40" y="75" width="230" height="65" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="155" y="102" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">MainWindow Controls</text>
+          <text x="155" y="122" fill="#a1a1a6" font-size="11" text-anchor="middle">PKCE Login, CSV, Order &amp; Playlist</text>
 
-    UI_Start -->|"Parse CSV"| Parser
-    Parser -->|"TrackRecord List"| Worker
-    Worker -->|"1. Verify OAuth"| PKCE
-    PKCE &lt;-->|"PKCE Code Exchange"| SpotifyAPI
-    Worker -->|"2. Check Sync State"| DB
-    DB -->|"Skip 'SUCCESS' Tracks"| Container
-    Container -->|"Oldest First"| Stack
-    Container -->|"Preserve Order"| Queue
-    Stack -->|"Drain Tracks"| Worker
-    Queue -->|"Drain Tracks"| Worker
-    Worker -->|"3. Search Top 5 Candidates"| SpotifyAPI
-    SpotifyAPI -->|"Candidate Metadata"| Matcher
-    Matcher -->|"Confidence &gt;= 0.85"| Worker
-    Worker -->|"4. Like Track / Add to Playlist"| SpotifyAPI
-    Worker -->|"5. Atomic Upsert Log"| DB
-    Worker -.->|"Thread-Safe Messages"| UI_Poll
-    UI_Export -->|"3-Table Relational JOIN"| DB
-        </pre>
+          <rect x="40" y="165" width="230" height="65" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="155" y="192" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">HelpWindow &amp; Bookmarklet</text>
+          <text x="155" y="212" fill="#a1a1a6" font-size="11" text-anchor="middle">1-Click Apple Music CSV Export</text>
+
+          <rect x="40" y="265" width="230" height="65" rx="10" fill="#222226" stroke="#1db954"/>
+          <text x="155" y="292" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">Queue Poller (100ms Tick)</text>
+          <text x="155" y="312" fill="#a1a1a6" font-size="11" text-anchor="middle">Thread-Safe UI Progress &amp; Logs</text>
+
+          <rect x="40" y="395" width="230" height="65" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="155" y="422" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">Export Sync Audit Report</text>
+          <text x="155" y="442" fill="#a1a1a6" font-size="11" text-anchor="middle">Generates Stakeholder CSV</text>
+
+          <!-- Column 2: CONTROLLER -->
+          <rect x="335" y="20" width="270" height="475" rx="16" fill="#18181b" stroke="#1db954" stroke-width="1.5"/>
+          <text x="470" y="50" fill="#1db954" font-size="13" font-weight="700" text-anchor="middle">CONTROLLER LAYER (Async Threads)</text>
+
+          <rect x="355" y="75" width="230" height="75" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="470" y="104" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">ParserContext (Strategy)</text>
+          <text x="470" y="124" fill="#a1a1a6" font-size="11" text-anchor="middle">ScrapedCSVParser &rarr; TrackRecords</text>
+
+          <rect x="355" y="185" width="230" height="105" rx="10" fill="#222226" stroke="#1db954"/>
+          <text x="470" y="214" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">MigrationWorker (Daemon)</text>
+          <text x="470" y="234" fill="#a1a1a6" font-size="11" text-anchor="middle">Deduplicates &amp; Drains Container</text>
+          <text x="470" y="252" fill="#a1a1a6" font-size="11" text-anchor="middle">Emits Updates to queue.Queue</text>
+          <text x="470" y="270" fill="#1db954" font-size="11" text-anchor="middle">Non-Blocking Background Thread</text>
+
+          <rect x="355" y="330" width="230" height="130" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="470" y="358" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">SpotifyService (PKCE API)</text>
+          <text x="470" y="378" fill="#a1a1a6" font-size="11" text-anchor="middle">OAuth 2.0 PKCE + 30s Listener</text>
+          <text x="470" y="396" fill="#a1a1a6" font-size="11" text-anchor="middle">SHA-256 Scope Cache Isolation</text>
+          <text x="470" y="414" fill="#a1a1a6" font-size="11" text-anchor="middle">Search Top 5 Candidates</text>
+          <text x="470" y="432" fill="#a1a1a6" font-size="11" text-anchor="middle">Like Track / Create Playlist</text>
+
+          <!-- Column 3: MODEL -->
+          <rect x="650" y="20" width="270" height="475" rx="16" fill="#18181b" stroke="#2997ff" stroke-width="1.5"/>
+          <text x="785" y="50" fill="#2997ff" font-size="13" font-weight="700" text-anchor="middle">MODEL LAYER (Data &amp; Algorithms)</text>
+
+          <rect x="670" y="75" width="230" height="90" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="785" y="102" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">TrackStack &amp; TrackQueue</text>
+          <text x="785" y="122" fill="#a1a1a6" font-size="11" text-anchor="middle">LIFO (Oldest First) / FIFO (Preserve)</text>
+          <text x="785" y="140" fill="#1db954" font-size="11" text-anchor="middle">O(1) Push/Pop &amp; Hash Deduplication</text>
+
+          <rect x="670" y="195" width="230" height="95" rx="10" fill="#222226" stroke="#3f3f46"/>
+          <text x="785" y="222" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">MetadataMatcher</text>
+          <text x="785" y="242" fill="#a1a1a6" font-size="11" text-anchor="middle">Levenshtein Minimum Edit Distance</text>
+          <text x="785" y="260" fill="#a1a1a6" font-size="11" text-anchor="middle">O(min(M,N)) Space | &ge;85% Threshold</text>
+
+          <rect x="670" y="330" width="230" height="130" rx="10" fill="#222226" stroke="#1db954"/>
+          <text x="785" y="358" fill="#f5f5f7" font-size="13" font-weight="600" text-anchor="middle">MigrationDatabase (SQLite)</text>
+          <text x="785" y="378" fill="#a1a1a6" font-size="11" text-anchor="middle">Normalized 3NF Schema (WAL Mode)</text>
+          <text x="785" y="396" fill="#a1a1a6" font-size="11" text-anchor="middle">Parameterized SQL (Anti-SQLi)</text>
+          <text x="785" y="414" fill="#a1a1a6" font-size="11" text-anchor="middle">Incremental Crash-Recovery Skips</text>
+          <text x="785" y="432" fill="#a1a1a6" font-size="11" text-anchor="middle">3-Table JOIN Audit Report</text>
+
+          <!-- Connecting Arrows -->
+          <!-- Connecting Arrows -->
+          <line x1="270" y1="108" x2="347" y2="108" stroke="#2997ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="470" y1="150" x2="470" y2="177" stroke="#1db954" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <line x1="355" y1="255" x2="278" y2="295" stroke="#1db954" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-green)"/>
+          <line x1="470" y1="290" x2="470" y2="322" stroke="#2997ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="585" y1="205" x2="662" y2="125" stroke="#2997ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="585" y1="238" x2="662" y2="238" stroke="#2997ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <line x1="585" y1="272" x2="662" y2="375" stroke="#1db954" stroke-width="2" marker-end="url(#arrow-green)"/>
+          <path d="M 270 435 C 315 435, 315 482, 470 482 C 625 482, 625 435, 662 435" fill="none" stroke="#2997ff" stroke-width="2" marker-end="url(#arrow-blue)"/>
+        </svg>
       </div>
     </div>
 
+    <!-- 2. RELATIONAL DATABASE ERD (NATIVE SVG) -->
     <div class="card">
       <h2>2. Relational Database Entity-Relationship Diagram (3NF ERD)</h2>
       <p>
@@ -140,35 +173,88 @@ flowchart TD
         <code>sync_logs</code> with foreign key cascading deletes, <code>CHECK</code> constraints, and B-tree indexes.
       </p>
       <div class="diagram-wrap">
-        <pre class="mermaid">
-erDiagram
-    USERS ||--o{ SYNC_LOGS : "initiates"
-    TRACKS ||--o{ SYNC_LOGS : "tracked_in"
+        <svg viewBox="0 0 940 380" xmlns="http://w3.org">
+          <defs>
+            <marker id="erd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1db954"/>
+            </marker>
+          </defs>
 
-    USERS {
-        TEXT user_id PK "Spotify Account ID"
-        TEXT display_name "Authenticated Spotify Display Name"
-        TIMESTAMP last_active "Last Migration Timestamp"
-    }
+          <!-- USERS Table -->
+          <rect x="20" y="75" width="250" height="150" rx="12" fill="#18181b" stroke="#2997ff" stroke-width="1.5"/>
+          <path d="M 20 87 Q 20 75 32 75 L 258 75 Q 270 75 270 87 L 270 112 L 20 112 Z" fill="#2997ff"/>
+          <text x="145" y="99" fill="#000000" font-size="13" font-weight="700" text-anchor="middle">USERS</text>
 
-    TRACKS {
-        INTEGER track_id PK "Auto-increment Primary Key"
-        TEXT title "Original Track Title"
-        TEXT artist "Original Artist Name"
-        TEXT normalized_key UK "Unique Lowercase 'title::artist' Index"
-    }
+          <text x="35" y="138" fill="#1db954" font-size="11" font-weight="700">PK</text>
+          <text x="62" y="138" fill="#f5f5f7" font-size="12" font-weight="600">user_id</text>
+          <text x="255" y="138" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT</text>
 
-    SYNC_LOGS {
-        INTEGER log_id PK "Auto-increment Primary Key"
-        TEXT user_id FK "References USERS(user_id) ON DELETE CASCADE"
-        INTEGER track_id FK "References TRACKS(track_id) ON DELETE CASCADE"
-        TEXT status "CHECK IN ('SUCCESS','LOW_CONFIDENCE','NOT_FOUND','ERROR')"
-        REAL confidence_score "Levenshtein Similarity Score (0.0 - 1.0)"
-        TEXT spotify_track_id "Matched Spotify Track URI/ID"
-        TEXT details "Human-readable Outcome Notes"
-        TIMESTAMP updated_at "Last Transaction Timestamp"
-    }
-        </pre>
+          <text x="62" y="168" fill="#f5f5f7" font-size="12">display_name</text>
+          <text x="255" y="168" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT NOT NULL</text>
+
+          <text x="62" y="198" fill="#f5f5f7" font-size="12">last_active</text>
+          <text x="255" y="198" fill="#a1a1a6" font-size="11" text-anchor="end">TIMESTAMP</text>
+
+          <!-- SYNC_LOGS Junction / Audit Table -->
+          <rect x="335" y="25" width="270" height="330" rx="12" fill="#18181b" stroke="#1db954" stroke-width="1.5"/>
+          <path d="M 335 37 Q 335 25 347 25 L 593 25 Q 605 25 605 37 L 605 62 L 335 62 Z" fill="#1db954"/>
+          <text x="470" y="49" fill="#000000" font-size="13" font-weight="700" text-anchor="middle">SYNC_LOGS</text>
+
+          <text x="350" y="88" fill="#1db954" font-size="11" font-weight="700">PK</text>
+          <text x="377" y="88" fill="#f5f5f7" font-size="12" font-weight="600">log_id</text>
+          <text x="590" y="88" fill="#a1a1a6" font-size="11" text-anchor="end">INTEGER</text>
+
+          <text x="350" y="118" fill="#2997ff" font-size="11" font-weight="700">FK</text>
+          <text x="377" y="118" fill="#f5f5f7" font-size="12">user_id</text>
+          <text x="590" y="118" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT (CASCADE)</text>
+
+          <text x="350" y="148" fill="#2997ff" font-size="11" font-weight="700">FK</text>
+          <text x="377" y="148" fill="#f5f5f7" font-size="12">track_id</text>
+          <text x="590" y="148" fill="#a1a1a6" font-size="11" text-anchor="end">INTEGER (CASCADE)</text>
+
+          <text x="377" y="178" fill="#f5f5f7" font-size="12">status</text>
+          <text x="590" y="178" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT (CHECK)</text>
+
+          <text x="377" y="208" fill="#f5f5f7" font-size="12">confidence_score</text>
+          <text x="590" y="208" fill="#a1a1a6" font-size="11" text-anchor="end">REAL</text>
+
+          <text x="377" y="238" fill="#f5f5f7" font-size="12">spotify_track_id</text>
+          <text x="590" y="238" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT</text>
+
+          <text x="377" y="268" fill="#f5f5f7" font-size="12">details</text>
+          <text x="590" y="268" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT</text>
+
+          <text x="377" y="298" fill="#f5f5f7" font-size="12">updated_at</text>
+          <text x="590" y="298" fill="#a1a1a6" font-size="11" text-anchor="end">TIMESTAMP</text>
+
+          <text x="470" y="335" fill="#1db954" font-size="11" text-anchor="middle">UNIQUE(user_id, track_id)</text>
+
+          <!-- TRACKS Table -->
+          <rect x="670" y="75" width="250" height="180" rx="12" fill="#18181b" stroke="#2997ff" stroke-width="1.5"/>
+          <path d="M 670 87 Q 670 75 682 75 L 908 75 Q 920 75 920 87 L 920 112 L 670 112 Z" fill="#2997ff"/>
+          <text x="795" y="99" fill="#000000" font-size="13" font-weight="700" text-anchor="middle">TRACKS</text>
+
+          <text x="685" y="138" fill="#1db954" font-size="11" font-weight="700">PK</text>
+          <text x="712" y="138" fill="#f5f5f7" font-size="12" font-weight="600">track_id</text>
+          <text x="905" y="138" fill="#a1a1a6" font-size="11" text-anchor="end">INTEGER</text>
+
+          <text x="712" y="168" fill="#f5f5f7" font-size="12">title</text>
+          <text x="905" y="168" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT NOT NULL</text>
+
+          <text x="712" y="198" fill="#f5f5f7" font-size="12">artist</text>
+          <text x="905" y="198" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT NOT NULL</text>
+
+          <text x="685" y="228" fill="#e6b800" font-size="11" font-weight="700">UK</text>
+          <text x="712" y="228" fill="#f5f5f7" font-size="12">normalized_key</text>
+          <text x="905" y="228" fill="#a1a1a6" font-size="11" text-anchor="end">TEXT UNIQUE</text>
+
+          <!-- ERD Relationship Lines -->
+          <line x1="270" y1="135" x2="327" y2="115" stroke="#1db954" stroke-width="2" marker-end="url(#erd-arrow)"/>
+          <text x="298" y="112" fill="#a1a1a6" font-size="11" font-weight="600" text-anchor="middle">1 : N</text>
+
+          <line x1="670" y1="135" x2="613" y2="145" stroke="#1db954" stroke-width="2" marker-end="url(#erd-arrow)"/>
+          <text x="642" y="126" fill="#a1a1a6" font-size="11" font-weight="600" text-anchor="middle">N : 1</text>
+        </svg>
       </div>
     </div>
   </main>
