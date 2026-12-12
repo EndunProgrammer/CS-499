@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professional Self-Assessment — Nomad Music</title>
+  <title>Professional Self-Assessment — Hunter Duty</title>
   <style>
     :root {
       --bg-primary: #000000;
@@ -35,16 +35,19 @@
     .back-link:hover { text-decoration: underline; }
     main { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
     .eyebrow { color: var(--accent-green); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
-    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 0.5rem; }
+    .author { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border-subtle);
       border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
     }
     h2 { font-size: 1.3rem; margin-bottom: 0.85rem; color: var(--text-primary); }
     p { color: var(--text-secondary); margin-bottom: 1rem; }
-    ul { list-style: none; color: var(--text-secondary); }
-    li { margin-bottom: 0.75rem; padding-left: 1.25rem; position: relative; }
-    li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    ul, ol { color: var(--text-secondary); padding-left: 1.35rem; }
+    ul { list-style: none; padding-left: 0; }
+    ul li { margin-bottom: 0.85rem; padding-left: 1.25rem; position: relative; }
+    ul li::before { content: "•"; color: var(--accent-green); position: absolute; left: 0; font-weight: bold; }
+    ol li { margin-bottom: 0.75rem; padding-left: 0.35rem; }
     strong { color: var(--text-primary); }
     code { background: rgba(255, 255, 255, 0.08); padding: 0.15rem 0.4rem; border-radius: 5px; font-size: 0.9em; color: #e2e8f0; }
   </style>
@@ -52,36 +55,65 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="../index.html" class="brand">Nomad Music</a>
+      <a href="../index.html" class="brand">Hunter Duty — ePortfolio</a>
       <a href="../index.html" class="back-link">&larr; Back to Showcase</a>
     </div>
   </nav>
 
   <main>
-    <div class="eyebrow">CS-499 Computer Science Capstone</div>
+    <div class="eyebrow">CS-499 Final Project</div>
     <h1>Professional Self-Assessment</h1>
+    <p class="author">By Hunter Duty</p>
 
     <div class="card">
-      <h2>Introduction &amp; Career Goals</h2>
+      <h2>Introduction, Career Goals, and Program Growth</h2>
       <p>
-        Throughout my Computer Science program, I have focused on bridging low-level systems discipline—drawn from prior
-        experience writing C programs against industrial Aspen InfoPlus.21 (<code>IP.21</code>) historian databases—with modern
-        Python desktop application architecture, secure API integration, and automated testing. Developing <strong>Nomad Music</strong>
-        from a single-file utility script into a standalone, multi-threaded desktop application demonstrates my readiness for backend
-        and full-stack software engineering roles where maintainability, security, and user experience are paramount.
+        Completing the Computer Science program at Southern New Hampshire University and developing this capstone ePortfolio
+        has transformed how I approach software development by shifting my mindset from simply writing code that works to
+        engineering maintainable, secure, and user-centered systems. Prior to and alongside my coursework, I gained practical
+        experience writing custom C programs for industrial Aspen InfoPlus.21 (<code>IP.21</code>) historian databases, which use
+        <code>SQLPlus</code>. While that background taught me low-level discipline, memory awareness, and real-time data reliability,
+        my SNHU coursework broadened my foundation across object-oriented design, algorithmic complexity analysis, relational
+        database normalization, defensive security, and automated testing.
+      </p>
+      <p style="margin-bottom: 0;">
+        Quantifiably, this growth is reflected in the evolution of my capstone artifact from a <strong>62-line procedural script</strong>
+        into a <strong>1,622-line (1,408 source lines of code) modular desktop application</strong> validated by <strong>16 automated unit tests</strong>.
+        As I pursue software engineering roles, particularly in backend, full-stack, and systems-oriented application development,
+        my core professional value is building software that respects both engineering rigor and the end-user's experience.
       </p>
     </div>
 
     <div class="card">
-      <h2>Course Outcomes &amp; ePortfolio Alignment</h2>
+      <h2>Core Computer Science Competencies</h2>
       <ul>
-        <li><strong>Collaborative Environments &amp; Organizational Decision Making:</strong> Decoupled the codebase using a Model-View-Controller (MVC) architecture and Strategy Pattern file parsers so developers can extend input formats independently. Added a one-click <strong>Export Sync Report</strong> feature that queries the relational database and outputs a clean CSV audit log, enabling non-technical users to review unmatched tracks and make informed decisions without reading console logs or SQL queries.</li>
-        <li><strong>Professional-Quality Oral, Written, and Visual Communication:</strong> Delivered a recorded Initial Code Review video analyzing architectural weaknesses, designed interactive MVC flowcharts and 3NF Entity-Relationship Diagrams, built an in-app Help dialog tailored to everyday users, and authored structured milestone narratives.</li>
-        <li><strong>Algorithmic Principles &amp; Trade-Off Management:</strong> Replaced naive list operations and blind single-result API queries with a custom LIFO <code>TrackStack</code>, FIFO <code>TrackQueue</code>, O(1) hash-set deduplication, and a space-optimized O(min(M, N)) dynamic programming <strong>Levenshtein Minimum Edit Distance</strong> fuzzy matcher.</li>
-        <li><strong>Well-Founded Computing Techniques &amp; Tools:</strong> Applied industry-standard engineering tools including Python's <code>threading</code> and <code>queue</code> modules for non-blocking concurrency, <code>CustomTkinter</code> for modern UI design, <code>SQLite</code> in WAL mode for Third Normal Form (3NF) persistence, <code>PyTest</code> for automated unit testing, and <code>PyInstaller</code> for single-file Windows <code>.exe</code> deployment.</li>
-        <li><strong>Security Mindset &amp; Intellectual Property Protection:</strong> Eliminated hardcoded secrets by migrating to <strong>OAuth 2.0 PKCE</strong>, isolated local token caches using SHA-256 credential hashing, neutralized SQL injection via parameterized queries, excluded sensitive local databases via <code>.gitignore</code>, and protected copyright ownership under an explicit <strong>MIT License</strong>.</li>
+        <li><strong>Collaborating in a Team Environment:</strong> Throughout group coursework and software engineering labs, I learned that clean architectural boundaries and version-control discipline are what make team collaboration possible. By organizing repositories around clear Model-View-Controller (MVC) separation, standardized naming conventions, Strategy Pattern interfaces, and structured Git workflows (protecting main branches and excluding environment-specific files via <code>.gitignore</code>), multiple developers can work together on UI views, algorithmic utilities, and database schemas in parallel without merge conflicts.</li>
+        <li><strong>Communicating with Stakeholders:</strong> Effective engineering requires translating complex technical trade-offs into language tailored to the audience, whether briefing technical peers, documenting architecture for maintainers, or guiding non-technical users. Across my program and capstone work, I practiced multi-audience communication through recorded code review walkthroughs, visual Mermaid.js system flowcharts and Entity-Relationship Diagrams (ERDs), plain English in-app user guides, and exportable CSV audit reports that allow non-technical stakeholders to review system outcomes without inspecting raw logs or SQL queries.</li>
+        <li><strong>Data Structures and Algorithms:</strong> My Data Structures and Algorithms coursework trained me to evaluate time and space complexity trade-offs before writing implementation code rather than relying on brute-force defaults. Whether selecting Last-In, First-Out (<code>LIFO</code>) stacks versus First-In, First-Out (<code>FIFO</code>) queues to control chronological ordering, leveraging <code>O(1)</code> lookups for deduplication, or optimizing dynamic programming matrices from <code>O(M * N)</code> space down to <code>O(min(M, N))</code> auxiliary space, I focus on choosing data structures that match the operational requirements of the problem.</li>
+        <li><strong>Software Engineering and Databases:</strong> Combining my prior experience querying industrial historian tags in C with relational database coursework reinforced the importance of data integrity, atomic transactions, and decoupled design. In software engineering, separating presentation layers from asynchronous background worker threads keeps applications responsive under heavy network loads. In database design, normalizing schemas to Third Normal Form (<code>3NF</code>), enforcing <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, and <code>CHECK</code> constraints, and indexing lookup columns ensure fault-tolerant persistence and clean auditability.</li>
+        <li><strong>Security Mindset:</strong> Security cannot be bolted on at the end of a project; it must be designed into the architecture from the start. My security coursework and defensive coding practices taught me to anticipate credential exposure, session bleed, and injection attacks. By adopting modern authentication flows such as <strong>OAuth 2.0 PKCE</strong> (eliminating client-side secrets), scoping local caches with SHA-256 hashes, loading sensitive configuration via environment variables, enforcing strictly parameterized SQL queries, and defining clear copyright and reuse permissions under an <strong>MIT License</strong>, I now build systems that protect both user privacy and intellectual property.</li>
       </ul>
     </div>
+
+    <div class="card">
+      <h2>How My ePortfolio Artifacts Fit Together</h2>
+      <p>
+        The technical artifact showcased in my ePortfolio, <strong>Nomad Music</strong>, demonstrates how all five of these competencies
+        operate together inside a single cohesive software application. Originally built in August 2026 as a 62-line command-line
+        utility to transfer liked songs from Apple Music to Spotify without paying for an already built product, the application was
+        systematically re-engineered across all three capstone domains:
+      </p>
+      <ol>
+        <li><strong>Software Design &amp; Engineering:</strong> Transformed the monolithic script into a multi-threaded MVC desktop application (<code>CustomTkinter</code>) featuring Strategy Pattern file parsing, OAuth 2.0 PKCE authentication, a 1-click browser bookmarklet exporter, and single-file Windows <code>.exe</code> deployment via PyInstaller.</li>
+        <li><strong>Algorithms &amp; Data Structures:</strong> Replaced naive list reversal and single-result searches with selectable <code>TrackStack</code> (<code>LIFO</code>) and <code>TrackQueue</code> (<code>FIFO</code>) containers, <code>O(1)</code> composite-key deduplication, and a space-optimized Levenshtein Minimum Edit Distance fuzzy matcher that ranks multi-candidate search results against an 85% confidence threshold.</li>
+        <li><strong>Databases:</strong> Replaced volatile RAM-only state with a normalized <code>3NF</code> SQLite database (<code>users</code>, <code>tracks</code>, and <code>sync_logs</code>) supporting parameterized queries, WAL-mode atomic transactions, incremental crash-recovery syncing, and one-click CSV stakeholder audit reports.</li>
+      </ol>
+      <p style="margin-top: 1rem; margin-bottom: 0;">
+      <p>
+        Together, the initial code review video, the original 62-line script, the enhanced 1,408-SLOC application, automated PyTest suites,
+        visual architecture diagrams, and milestone narratives tell a complete story of my growth as a computer scientist ready to deliver production-quality software.
+      </p>
+     </div>
   </main>
 </body>
 </html>
