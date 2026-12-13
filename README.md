@@ -45,7 +45,7 @@ AppleMusicToSpotify/
 
 ### Installation & Running from Source
 ```bash
-git clone https://github.com
+git clone https://github.com/EndunProgrammer/CS-499
 cd YOUR_REPO
 pip install -r requirements.txt
 python main.py
@@ -65,7 +65,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name "NomadMusi
 
 ## Visual Documentation & ePortfolio
 
-* **System Flowchart & Database ERD:** See [`docs/architecture.md`](docs/architecture.md)
+* **System Flowchart & Database ERD:** See [`docs/architecture.html`](docs/architecture.html)
 * **CS-499 ePortfolio & Initial Code Review:** Visit the live GitHub Pages showcase for video walkthroughs and milestone reflections.
 
 ---
