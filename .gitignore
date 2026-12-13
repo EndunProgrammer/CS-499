@@ -1,0 +1,23 @@
+# --- GIT IGNORE ---
+# The .gitignore file contains the files to ignore in the Git repository.
+# It prevents unnecessary files from being tracked and ensures that sensitive information is not exposed.
+
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Local SQLite Databases & Spotify Authorization Caches
+*.db
+*.sqlite3
+.cache*
+
+# PyInstaller Build Outputs
+build/
+dist/
+*.spec
+
+# Visual Studio Code Configuration Files
+.vscode/

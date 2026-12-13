@@ -1,0 +1,9 @@
+# --- REQUIREMENTS ---
+# The requirements.txt file contains the dependencies for the application.
+# It ensures that all necessary packages are installed when the application is set up.
+
+spotipy>=2.24.0
+customtkinter>=5.2.2
+pytest>=8.0.0
+pyinstaller>=6.0.0
+pillow>=10.0.0
