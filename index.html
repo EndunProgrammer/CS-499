@@ -359,9 +359,21 @@
       <a href="https://github.com/EndunProgrammer/CS-499/" class="btn-secondary" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
     </div>
     <div class="hero-mockup">
-      <img src="assets/Nomad Music Blank GUI.png" alt="Nomad Music Dark-Mode Desktop Interface" onerror="this.parentElement.style.display='none'" />
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="assets/gui_preview.png"
+        style="width: 100%; border-radius: 12px; display: block;"
+      >
+        <source src="assets/nomad_demo.mp4" type="video/mp4" />
+        <!-- Fallback if browser cannot play MP4 -->
+        <img src="assets/Nomad Music Blank GUI.png" alt="Nomad Music Dark-Mode Desktop Interface" />
+      </video>
     </div>
   </section>
+  
 
   <!-- 1. PROFESSIONAL SELF-ASSESSMENT -->
   <section id="self-assessment">
@@ -429,7 +441,7 @@
 
       <div class="compare-card enhanced">
         <div class="eyebrow">After Capstone Enhancements</div>
-        <h3>Nomad Music Desktop App (1,408 SLOC)</h3>
+        <h3>Nomad Music Desktop App (1,500+ SLOC)</h3>
         <p>
           Modular MVC desktop application compiled into a standalone Windows <code>.exe</code> with OAuth 2.0 PKCE, selectable
           LIFO/FIFO containers, Levenshtein candidate ranking, and 3NF SQLite persistence.
